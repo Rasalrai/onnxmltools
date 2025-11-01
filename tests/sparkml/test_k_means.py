@@ -6,6 +6,7 @@ import numpy
 import pandas
 from pyspark.ml.clustering import KMeans
 from pyspark.ml.linalg import Vectors
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from pyspark.ml import Pipeline
@@ -91,6 +92,7 @@ class TestSparkmlKMeansModel(SparkMlTestCase):
 
         self.assertTrue(model_onnx is not None)
         self.assertTrue(model_onnx.graph.node is not None)
+        check_model(model_onnx)
 
         # run the model
         predicted = model.transform(data).toPandas()

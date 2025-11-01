@@ -6,6 +6,7 @@ import numpy
 import pandas
 from pyspark.ml.linalg import Vectors
 from pyspark.ml.feature import VectorAssembler
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -37,6 +38,7 @@ class TestSparkmlVectorAssembler(SparkMlTestCase):
         )
         self.assertTrue(model_onnx is not None)
         self.assertTrue(model_onnx.graph.node is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(data)
         expected = (

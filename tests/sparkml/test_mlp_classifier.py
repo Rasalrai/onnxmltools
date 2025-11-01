@@ -11,6 +11,7 @@ from pyspark.ml.classification import (
     MultilayerPerceptronClassificationModel,
 )
 from pyspark.ml.linalg import VectorUDT, SparseVector
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -65,6 +66,7 @@ class TestSparkmlMLPClassifier(SparkMlTestCase):
         )
 
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
 
         # run the model
         predicted = model.transform(data)

@@ -9,6 +9,7 @@ import pandas
 from pyspark.ml import Pipeline
 from pyspark.ml.classification import LogisticRegression
 from pyspark.ml.feature import StringIndexer, OneHotEncoder, VectorAssembler
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -83,6 +84,7 @@ class TestSparkmlPipeline(SparkMlTestCase):
         )
         self.assertTrue(model_onnx is not None)
         self.assertTrue(model_onnx.graph.node is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(test_data)
         data_np = {
@@ -160,6 +162,7 @@ class TestSparkmlPipeline(SparkMlTestCase):
         )
         self.assertTrue(model_onnx is not None)
         self.assertTrue(model_onnx.graph.node is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(test_data)
         data_np = {
@@ -227,6 +230,7 @@ class TestSparkmlPipeline(SparkMlTestCase):
         )
         self.assertTrue(model_onnx is not None)
         self.assertTrue(model_onnx.graph.node is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(test_data)
         data_np = {

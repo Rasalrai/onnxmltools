@@ -49,7 +49,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
             "MatMul",
             [operator.input_full_names[0], thetaMinusLogTheta_tensor],
             probability1_output,
-            op_domain="ai.onnx",
             name=scope.get_unique_operator_name("MatMul"),
             op_version=9,
         )
@@ -58,7 +57,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
             "Add",
             [probability1_output, prior_tensor],
             probability2_output,
-            op_domain="ai.onnx",
             name=scope.get_unique_operator_name("Add"),
             op_version=7,
         )
@@ -66,7 +64,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
             "Add",
             [probability2_output, negThetaSum_tensor],
             raw_predictions_tensor,
-            op_domain="ai.onnx",
             name=scope.get_unique_operator_name("Add"),
             op_version=7,
         )
@@ -83,7 +80,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
             "MatMul",
             [operator.input_full_names[0], theta_tensor],
             probability1_output,
-            op_domain="ai.onnx",
             name=scope.get_unique_operator_name("MatMul"),
             op_version=1,
         )
@@ -95,7 +91,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
             "Add",
             [probability1_output, prior_tensor],
             raw_predictions_tensor,
-            op_domain="ai.onnx",
             name=scope.get_unique_operator_name("Add"),
             op_version=7,
         )
@@ -104,7 +99,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
         "ArgMax",
         raw_predictions_tensor,
         argmax_tensor,
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("ArgMax"),
         op_version=1,
         axis=1,
@@ -113,7 +107,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
         "Cast",
         argmax_tensor,
         operator.output_full_names[0],
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("Cast"),
         op_version=9,
         to=1,
@@ -126,7 +119,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
         "ReduceMax",
         raw_predictions_tensor,
         max_prediction_tensor,
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("ReduceMax"),
         op_version=1,
         axes=[1],
@@ -138,7 +130,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
         "Sub",
         [raw_predictions_tensor, max_prediction_tensor],
         raw_minus_max_tensor,
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("Sub"),
         op_version=7,
     )
@@ -148,7 +139,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
         "Exp",
         raw_minus_max_tensor,
         exp_tensor,
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("Exp"),
         op_version=6,
     )
@@ -158,7 +148,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
         "ReduceSum",
         exp_tensor,
         sum_prediction_tensor,
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("ReduceSum"),
         op_version=1,
         axes=[1],
@@ -169,7 +158,6 @@ def convert_sparkml_naive_bayes(scope, operator, container):
         "Div",
         [exp_tensor, sum_prediction_tensor],
         operator.output_full_names[1],
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("Div"),
         op_version=7,
     )

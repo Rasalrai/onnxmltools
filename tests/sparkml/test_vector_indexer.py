@@ -6,6 +6,7 @@ import packaging.version as pv
 import numpy
 import pandas
 import onnx
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from pyspark.ml.feature import VectorIndexer
 from pyspark.ml.linalg import Vectors
@@ -52,6 +53,7 @@ class TestSparkmlVectorIndexer(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(data)
         expected = (
@@ -93,6 +95,7 @@ class TestSparkmlVectorIndexer(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(data)
         expected = (

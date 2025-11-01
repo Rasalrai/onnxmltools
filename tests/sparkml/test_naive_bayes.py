@@ -9,6 +9,7 @@ from pyspark.ml.classification import NaiveBayes
 from pyspark.ml.linalg import Vectors
 from onnxmltools import convert_sparkml
 from onnxmltools.convert.common.data_types import FloatTensorType
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from tests.sparkml.sparkml_test_utils import (
@@ -42,6 +43,7 @@ class TestSparkmlNaiveBayes(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
 
         # run the model
         predicted = model.transform(data)
@@ -84,6 +86,7 @@ class TestSparkmlNaiveBayes(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
 
         # run the model
         predicted = model.transform(data)

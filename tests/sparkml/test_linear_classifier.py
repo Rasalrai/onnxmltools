@@ -8,6 +8,7 @@ import numpy
 import pandas
 from pyspark.ml.classification import LogisticRegression, LinearSVC
 from pyspark.ml.linalg import VectorUDT, SparseVector
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -53,6 +54,7 @@ class TestSparkmlLogisticRegression(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(data)
         data_np = (
@@ -105,6 +107,7 @@ class TestSparkmlLogisticRegression(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(data)
         data_np = (

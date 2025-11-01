@@ -4,6 +4,7 @@ import sys
 import unittest
 import numpy
 from pyspark.ml.feature import Imputer
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -58,6 +59,7 @@ class TestSparkmlImputer(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
 
         # run the model
         predicted = model.transform(data)
@@ -100,6 +102,7 @@ class TestSparkmlImputer(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
 
         # run the model
         predicted = model.transform(data)

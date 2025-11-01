@@ -13,6 +13,7 @@ except ImportError:
     from sklearn.utils.testing import ignore_warnings
 from pyspark.ml.classification import DecisionTreeClassifier
 from pyspark.ml.feature import VectorAssembler
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -82,6 +83,7 @@ class TestSparkmDecisionTreeClassifierBig(SparkMlTestCase):
             spark_session=self.spark,
             target_opset=TARGET_OPSET,
         )
+        check_model(model_onnx)
         data_np = (
             va_df.toPandas()
             .features.apply(lambda x: pandas.Series(x.toArray()))

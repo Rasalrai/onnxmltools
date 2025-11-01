@@ -4,6 +4,7 @@ import unittest
 import sys
 import numpy
 from pyspark.ml.feature import Bucketizer
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -38,6 +39,7 @@ class TestSparkmlBucketizer(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.setHandleInvalid("error").transform(data)
         expected = predicted.select("buckets").toPandas().values.astype(numpy.float32)

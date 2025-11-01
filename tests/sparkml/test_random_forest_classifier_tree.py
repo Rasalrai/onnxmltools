@@ -11,6 +11,7 @@ from numpy.random import randint
 from onnxruntime import InferenceSession
 from pyspark.ml.classification import RandomForestClassifier
 from pyspark.ml.feature import VectorAssembler
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -72,6 +73,7 @@ class TestSparkmRandomForestClassifierTree(SparkMlTestCase):
         input_path = os.path.join(this_script_dir, "data", "features_32.csv")
         model = create_model(input_path)
         model_onnx = export_as_onnx(model)
+        check_model(model_onnx)
 
         input_list = [[randint(0, 20) for _ in range(32)]]
         pred_onx = infer_from_onnx(model_onnx, input_list)

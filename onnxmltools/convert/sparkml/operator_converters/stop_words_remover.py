@@ -17,7 +17,6 @@ def convert_sparkml_stop_words_remover(scope, operator, container):
         "StringNormalizer",
         operator.input_full_names[0],
         operator.output_full_names,
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("StringNormalizer"),
         op_version=10,
         case_change_action="NONE",

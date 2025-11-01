@@ -5,6 +5,7 @@ import unittest
 import numpy
 import pytest
 from pyspark.ml.feature import IndexToString, StringIndexer
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -66,6 +67,7 @@ class TestSparkmlIndexToString(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(data)
         expected = predicted.select("originalCategory").toPandas().values

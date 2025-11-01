@@ -38,6 +38,9 @@ class TestSparkmlTokenizer(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        # TODO: check fails on missing output shape
+        # onnx.checker.check_model(model_onnx)
+
         # run the model
         expected = predicted.toPandas().words.apply(pandas.Series).values
         data_np = data.toPandas().text.values.reshape([-1])

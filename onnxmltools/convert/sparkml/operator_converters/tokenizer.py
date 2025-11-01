@@ -19,7 +19,6 @@ def convert_sparkml_tokenizer(scope, operator, container):
         "StringNormalizer",
         operator.input_full_names[0],
         lowercase_output,
-        op_domain="ai.onnx",
         name=scope.get_unique_operator_name("StringNormalizer"),
         op_version=10,
         case_change_action="LOWER",

@@ -6,6 +6,7 @@ import os
 import numpy
 import pandas
 from pyspark.ml import PipelineModel
+from onnx.checker import check_model
 from onnxmltools import convert_sparkml
 from onnxmltools.convert.sparkml import buildInitialTypesSimple, buildInputDictSimple
 from onnxmltools.utils.utils_backend_onnxruntime import (
@@ -40,6 +41,7 @@ class RPipeline(SparkMlTestCase):
             buildInitialTypesSimple(data),
             spark_session=self.spark,
         )
+        check_model(model_onnx)
         # save Onnx model for runtime usage
         if model_onnx is None:
             raise AssertionError("Failed to create the onnx model")

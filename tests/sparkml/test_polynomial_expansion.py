@@ -6,6 +6,7 @@ import numpy
 import pandas
 from pyspark.ml.feature import PolynomialExpansion
 from pyspark.ml.linalg import Vectors
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -43,6 +44,7 @@ class TestSparkmlPolynomialExpansion(SparkMlTestCase):
             target_opset=TARGET_OPSET,
         )
         self.assertTrue(model_onnx is not None)
+        check_model(model_onnx)
 
         # run the model
         predicted = model.transform(data)

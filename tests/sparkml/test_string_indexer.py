@@ -3,6 +3,7 @@
 import sys
 import unittest
 from pyspark.ml.feature import StringIndexer
+from onnx.checker import check_model
 from onnx.defs import onnx_opset_version
 from onnxmltools.convert.common.onnx_ex import DEFAULT_OPSET_NUMBER
 from onnxmltools import convert_sparkml
@@ -37,6 +38,7 @@ class TestSparkmlStringIndexer(SparkMlTestCase):
         )
         self.assertTrue(model_onnx is not None)
         self.assertTrue(model_onnx.graph.node is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(data)
         expected = predicted.select("cat1_index").toPandas().values
@@ -97,6 +99,7 @@ class TestSparkmlStringIndexer(SparkMlTestCase):
         )
         self.assertTrue(model_onnx is not None)
         self.assertTrue(model_onnx.graph.node is not None)
+        check_model(model_onnx)
         # run the model
         predicted = model.transform(data)
 

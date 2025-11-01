@@ -77,7 +77,6 @@ def convert_sparkml_one_hot_encoder(scope: Scope, operator: Operator, container)
             op_type="Reshape",
             inputs=[encoded_feature_name, shape_variable_name],
             outputs=[operator.outputs[i].full_name],
-            op_domain="ai.onnx",
             op_version=13,
         )
 
